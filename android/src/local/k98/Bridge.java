@@ -8,6 +8,7 @@ final class Bridge {
                         NeoMode.AES_EUR.saveDirectory(base).getPath(), NeoMode.AES_EUR.name());
     }
     static native int openMode(String root, String system, String save, String mode);
+    static native int openGame(String root,String system,String save,String mode,String gameId);
     static native int rate();
     static native double fps();
     static native int frame(int mask,int[] rgb,short[] pcm,int[] geometry);

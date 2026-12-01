@@ -28,4 +28,10 @@
 
 核心输入表示传入 Bridge.frame 的按键；JNI 按相同位值提供给游戏读取。它不代表游戏已经判定某个必杀技成功，失败标记与测试备注用于帮助定位具体尝试。
 
+从 v0.27 起增加 `frame_perf` 和 `video_perf`：前者按 `pollId` 关联输入帧，记录 `exchangeNs`（双方输入交换等待）、`coreNs`（核心执行）、`videoSubmitNs`（画面提交）、`audioWriteNs`（音频写入）及 `audioDroppedSamples`（未写入的交错声道采样数）；后者记录联机绘图线程的 `queueNs` 和 `drawNs`。所有 Ns 字段单位为纳秒。慢速显示可能省略过期画面，因此视频记录不保证每个游戏帧都有一条；游戏核心和双方输入帧仍完整执行。
+
 这版在 v0.21 的输入算法上增加记录，默认关闭。记录期间不在触屏或游戏线程写文件，导出压缩在后台线程执行。
+
+## v0.28 联机恢复记录
+
+元数据记录实际协商的 bluetoothDelayFrames 和 bluetoothRttNs。phase_perf 记录 audio_create、audio_close、peers_ready；link_perf 记录 frameIntervalNs、receiveGapNs、inputWaitNs、readyWaitNs、sendQueueNs、remoteAheadFrames、resumeGeneration。耗时单位为纳秒。短暂后台恢复需要结合 phase_perf 和相邻帧间隔；完整回桌面结束对局后请重新开始记录。双方都导出，才能区分连接等待与单机计算/音频/绘图停顿。

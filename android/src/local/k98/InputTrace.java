@@ -101,6 +101,24 @@ final class InputTrace {
                 +",\"p2Direction\":"+quote(direction(p2)));
     }
     synchronized String[] snapshot(){return lines.toArray(new String[0]);}
+    synchronized long epoch(){return recording?firstId:0;}
+    synchronized void phase(long epoch,String name,int frame,long now,long durationNs){
+        if(epoch==0||epoch!=firstId||!accept(now))return;
+        append("phase_perf",now,"\"name\":"+quote(name)+",\"frame\":"+frame+",\"durationNs\":"+durationNs);
+    }
+    synchronized void linkPerformance(int frame,long pollId,long now,long intervalNs,String timing){
+        if(pollId<firstId||pollId==0||!accept(now))return;
+        append("link_perf",now,"\"frame\":"+frame+",\"pollId\":"+pollId+",\"frameIntervalNs\":"+intervalNs+","+timing);
+    }
+    synchronized void framePerformance(int frame,long pollId,long now,long exchangeNs,long coreNs,long videoNs,long audioNs,int droppedSamples){
+        if(pollId<firstId||pollId==0||!accept(now))return;
+        append("frame_perf",now,"\"frame\":"+frame+",\"pollId\":"+pollId+",\"exchangeNs\":"+exchangeNs
+                +",\"coreNs\":"+coreNs+",\"videoSubmitNs\":"+videoNs+",\"audioWriteNs\":"+audioNs+",\"audioDroppedSamples\":"+droppedSamples);
+    }
+    synchronized void videoPerformance(int frame,long pollId,long now,long queueNs,long drawNs){
+        if(pollId<firstId||pollId==0||!accept(now))return;
+        append("video_perf",now,"\"frame\":"+frame+",\"pollId\":"+pollId+",\"queueNs\":"+queueNs+",\"drawNs\":"+drawNs);
+    }
     static void writeZip(OutputStream out,String[] records)throws IOException{
         writeZip(out,records,"");
     }
@@ -116,6 +134,10 @@ final class InputTrace {
                     +"stick: owner, sector, heldMask, normalized knob, queued turns (mask + original time), pending attack.\n"
                     +"poll: emulator input sampling, lastTouchId, touch/hardware/local masks and queue after sampling.\n"
                     +"core: mask passed to Bridge.frame, after Bluetooth exchange, linked to pollId; low 16 bits = P1, high 16 = P2.\n"
+                    +"frame_perf: nanoseconds spent exchanging input, running core, submitting video and writing audio; audioDroppedSamples counts unwritten interleaved samples.\n"
+                    +"video_perf: Bluetooth video queue wait and draw nanoseconds, on a separate presenter; slow displays may omit older pictures, never core/input frames.\n"
+                    +"phase_perf: audio create/close and both-peers-ready wait durations, including work outside the frame loop.\n"
+                    +"link_perf: negotiated delay, probe RTT, received packet gap, input/ready wait, send queue wait, frame interval and resume generation.\n"
                     +"These are submitted inputs, not a claim that the game's move parser accepted a special move.\n"
                     +"marker: lifecycle/reset or failed-attempt marker. end: user/duration_limit/size_limit.\n"
                     +"All atMs/sampleMs/cutoffMs/turn timeMs use uptimeMillis. wallTimeMs is only for calendar time.\n"

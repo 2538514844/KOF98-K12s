@@ -27,6 +27,7 @@ static const struct neo_profile modes[]={
 };
 static const struct neo_profile *active_mode=&modes[0];
 static int bios_fallback;
+static const char *active_game="kof98";
 static char option_keys[768][128],option_values[768][128]; static unsigned nopts;
 static struct retro_system_av_info av;
 static int concat(char *out,size_t cap,const char *base,const char *suffix){size_t a=strlen(base),b=strlen(suffix);if(a+b>=cap)return 0;memcpy(out,base,a);memcpy(out+a,suffix,b+1);return 1;}
@@ -55,7 +56,8 @@ static bool envcb(unsigned cmd,void *p){switch(cmd){
  case RETRO_ENVIRONMENT_SET_VARIABLES:{const struct retro_variable *v=p;nopts=0;for(;v&&v->key&&nopts<768;v++){const char *s=v->value?strchr(v->value,';'):0;if(!s)continue;for(++s;*s==' ';++s){} size_t a=strlen(v->key),b=strcspn(s,"|");if(a>=128||b>=128)continue;memcpy(option_keys[nopts],v->key,a+1);memcpy(option_values[nopts],s,b);option_values[nopts][b]=0;
   if(!strcmp(v->key,"fbneo-neogeo-mode"))strcpy(option_values[nopts],active_mode->id);
   // After first-boot MVS backup RAM initialization, the board reboots from the BIOS DIP.
-  if(!strcmp(v->key,"fbneo-dipswitch-kof98-BIOS"))strcpy(option_values[nopts],active_mode->bios_dip);
+ const char *bios_key=!strcmp(active_game,"kof97pls")?"fbneo-dipswitch-kof97pls-BIOS":!strcmp(active_game,"kof97")?"fbneo-dipswitch-kof97-BIOS":"fbneo-dipswitch-kof98-BIOS";
+ if(!strcmp(v->key,bios_key))strcpy(option_values[nopts],active_mode->bios_dip);
   if(!strcmp(v->key,"fbneo-allow-patched-romsets"))strcpy(option_values[nopts],"enabled");
   ++nopts;}return true;}
  case RETRO_ENVIRONMENT_GET_VARIABLE:{struct retro_variable *v=p;v->value=0;for(unsigned i=0;i<nopts;i++)if(!strcmp(v->key,option_keys[i])){v->value=option_values[i];return true;}return false;}
@@ -79,10 +81,10 @@ static int copy_path(JNIEnv *env,jstring value,char *dest,size_t capacity,const 
  (*env)->ReleaseStringUTFChars(env,value,path);
  return ok;
 }
-JNIEXPORT jint JNICALL JS(openMode)(JNIEnv *e,jclass cls,jstring root,jstring system,jstring save,jstring mode){
- (void)cls;
- close_core();
- if(!copy_path(e,root,game,sizeof(game),LOCAL_SEP "roms" LOCAL_SEP "kof98.zip") ||
+static jint open_game(JNIEnv *e,jstring root,jstring system,jstring save,jstring mode,const char *game_id){
+ close_core();active_game=game_id;
+ const char *suffix=!strcmp(active_game,"kof97pls")?LOCAL_SEP "roms" LOCAL_SEP "kof97pls.zip":!strcmp(active_game,"kof97")?LOCAL_SEP "roms" LOCAL_SEP "kof97.zip":LOCAL_SEP "roms" LOCAL_SEP "kof98.zip";
+ if(!copy_path(e,root,game,sizeof(game),suffix) ||
     !copy_path(e,system,systemdir,sizeof(systemdir),"") ||
     !copy_path(e,save,savedir,sizeof(savedir),""))return 1;
  char requested[24];
@@ -101,6 +103,17 @@ JNIEXPORT jint JNICALL JS(openMode)(JNIEnv *e,jclass cls,jstring root,jstring sy
  retro_get_system_av_info(&av);
  if(av.geometry.base_width>400||av.geometry.base_height>300||av.timing.fps<45.0||av.timing.fps>65.0||av.timing.sample_rate<8000.0||av.timing.sample_rate>96000.0){close_core();return 3;}
  return 0;
+}
+JNIEXPORT jint JNICALL JS(openMode)(JNIEnv *e,jclass cls,jstring root,jstring system,jstring save,jstring mode){
+ (void)cls;return open_game(e,root,system,save,mode,"kof98");
+}
+JNIEXPORT jint JNICALL JS(openGame)(JNIEnv *e,jclass cls,jstring root,jstring system,jstring save,jstring mode,jstring game_id){
+ (void)cls;char id[24];
+ if(!copy_path(e,game_id,id,sizeof(id),"")){close_core();return 6;}
+ if(!strcmp(id,"kof97"))return open_game(e,root,system,save,mode,"kof97");
+ if(!strcmp(id,"kof97pls"))return open_game(e,root,system,save,mode,"kof97pls");
+ if(!strcmp(id,"kof98"))return open_game(e,root,system,save,mode,"kof98");
+ close_core();return 6;
 }
 JNIEXPORT jint JNICALL JS(rate)(JNIEnv *e,jclass c){(void)e;(void)c;return (jint)(av.timing.sample_rate+0.5);}
 JNIEXPORT jdouble JNICALL JS(fps)(JNIEnv *e,jclass c){(void)e;(void)c;return av.timing.fps;}

@@ -19,6 +19,8 @@ public final class Main extends Activity {
     private boolean resumed,busy,pausedMenu;
     private FrameLayout stage;private LoadingScreen loadingScreen;
     private NeoMode selectedMode = NeoMode.AES_EUR;
+    private GameSpec selectedGame=GameSpec.KOF98;
+    GameSpec selectedGame(){return selectedGame;}
     private DisplayOptions displayOptions;
     private SharedPreferences displayPrefs;
     private ImageButton settingsButton;
@@ -31,6 +33,7 @@ public final class Main extends Activity {
         bluetooth=new BluetoothRoom(this);
         if(state!=null)selectedMode=NeoMode.fromName(state.getString("launchMode"));
         displayPrefs=getSharedPreferences("display",MODE_PRIVATE);
+        selectedGame=GameSpec.fromName(state!=null?state.getString("launchGame"):displayPrefs.getString("launchGame",null));
         DisplayOptions defaults=DisplayOptions.DEFAULT;
         displayOptions=new DisplayOptions(displayPrefs.getBoolean("fullscreen",defaults.fullscreen),
                 displayPrefs.getBoolean("keepAspect",defaults.keepAspect),
@@ -39,14 +42,14 @@ public final class Main extends Activity {
         immersive();
         library(null);
     }
-    @Override protected void onSaveInstanceState(Bundle state){super.onSaveInstanceState(state);state.putString("launchMode",selectedMode.name());}
+    @Override protected void onSaveInstanceState(Bundle state){super.onSaveInstanceState(state);state.putString("launchMode",selectedMode.name());state.putString("launchGame",selectedGame.id);}
     private void immersive(){getWindow().getDecorView().setSystemUiVisibility(5894);}
     @Override public void onWindowFocusChanged(boolean f){super.onWindowFocusChanged(f);if(f)immersive();}
     private void library(String err){
         releaseLoading();stage=new FrameLayout(this);
-        boolean ready=DataDepot.ready(getFilesDir());
-        boolean hasSave=selectedMode.canResume(DataDepot.root(getFilesDir()));
-        loadingScreen=new LoadingScreen(this,ready,selectedMode,hasSave,err,this::play,this::pick,this::chooseMode);
+        boolean ready=DataDepot.ready(getFilesDir(),selectedGame);
+        boolean hasSave=selectedMode.canResume(DataDepot.root(getFilesDir(),selectedGame));
+        loadingScreen=new LoadingScreen(this,selectedGame,ready,selectedMode,hasSave,err,this::play,this::pick,this::chooseMode,this::chooseGame);
         if(ready)loadingScreen.addDuel(()->{if(!busy&&game==null)bluetooth.open();});
         stage.addView(loadingScreen,new FrameLayout.LayoutParams(-1,-1));
         settingsButton=DisplaySettings.gear(this);
@@ -109,7 +112,7 @@ public final class Main extends Activity {
             if(game!=null)game.setDisplayOptions(next);
             setCutoutMode();
             stage.requestApplyInsets();
-        },()->{showInputDebug();if(settingsDialog!=null)settingsDialog.dismiss();});
+        },()->{showInputDebug();if(settingsDialog!=null)settingsDialog.dismiss();},selectedGame);
         settingsDialog=dialog;
         dialog.setOnDismissListener(ignored->{
             settingsDialog=null;
@@ -119,6 +122,13 @@ public final class Main extends Activity {
             if(loadingScreen!=null)loadingScreen.active(resumed&&!inputDebug.visible());
         });
         dialog.show();
+    }
+    private void chooseGame(){
+        if(busy||game!=null||loadingScreen==null)return;
+        GameSpec[] games=GameSpec.values();String[] labels=new String[games.length];for(int i=0;i<games.length;i++)labels[i]=games[i].title;
+        new AlertDialog.Builder(this).setTitle("选择游戏").setSingleChoiceItems(labels,selectedGame.ordinal(),(dialog,index)->{
+            bluetooth.close();selectedGame=games[index];displayPrefs.edit().putString("launchGame",selectedGame.id).apply();dialog.dismiss();library(null);
+        }).setNegativeButton("取消",null).show();
     }
     private void chooseMode() {
         if (busy || game != null || loadingScreen == null) return;
@@ -131,7 +141,7 @@ public final class Main extends Activity {
         new AlertDialog.Builder(this).setTitle("选择游戏模式")
             .setSingleChoiceItems(labels, selectedMode.ordinal(), (dialog, index) -> {
                 selectedMode = modes[index];
-                loadingScreen.updateMode(selectedMode, selectedMode.canResume(DataDepot.root(getFilesDir())));
+                loadingScreen.updateMode(selectedMode, selectedMode.canResume(DataDepot.root(getFilesDir(),selectedGame)));
                 dialog.dismiss();
             })
             .setNegativeButton("取消", null).show();
@@ -140,7 +150,7 @@ public final class Main extends Activity {
     private void pick(){if(busy)return;Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT);i.addCategory(Intent.CATEGORY_OPENABLE);i.setType("*/*");try{startActivityForResult(i,PICK);}catch(ActivityNotFoundException ex){library("未找到系统文件选择器。");}}
     @Override public void onRequestPermissionsResult(int req,String[] names,int[] grants){super.onRequestPermissionsResult(req,names,grants);if(req==BluetoothRoom.PERMISSION)bluetooth.permissions(grants);}
     @Override protected void onActivityResult(int req,int code,Intent intent){super.onActivityResult(req,code,intent);if(req==InputDebug.EXPORT){inputDebug.result(code,intent);return;}if(req==BluetoothRoom.ENABLE||req==BluetoothRoom.VISIBLE){bluetooth.result(req,code);return;}if(req!=PICK||code!=RESULT_OK||intent==null||intent.getData()==null||busy||loadingScreen==null)return;final Uri uri=intent.getData();busy=true;loadingScreen.busy("正在校验游戏数据…",false);
-        new Thread(()->{String failure=null;try(InputStream stream=getContentResolver().openInputStream(uri)){if(stream==null)throw new IOException("无法打开数据包。");DataDepot.install(getFilesDir(),stream,p->runOnUiThread(()->{if(!isDestroyed()&&busy&&loadingScreen!=null)loadingScreen.progress(p);}));}catch(Exception ex){failure=ex.getMessage();if(failure==null)failure=ex.getClass().getSimpleName();}final String msg=failure;runOnUiThread(()->{if(isFinishing()||isDestroyed())return;busy=false;if(msg==null)play();else library("导入失败："+msg);});},"k98-import").start();
+        new Thread(()->{String failure=null;try(InputStream stream=getContentResolver().openInputStream(uri)){if(stream==null)throw new IOException("无法打开数据包。");DataDepot.install(getFilesDir(),selectedGame,stream,p->runOnUiThread(()->{if(!isDestroyed()&&busy&&loadingScreen!=null)loadingScreen.progress(p);}));}catch(Exception ex){failure=ex.getMessage();if(failure==null)failure=ex.getClass().getSimpleName();}final String msg=failure;runOnUiThread(()->{if(isFinishing()||isDestroyed())return;busy=false;if(msg==null)play();else library("导入失败："+msg);});},"k98-import").start();
     }
     private void play(){launch(null);}
     void playDuel(DuelRound round){launch(round);}
@@ -153,7 +163,7 @@ public final class Main extends Activity {
         if(game!=null||busy)return;
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         if(loadingScreen!=null)loadingScreen.busy(round==null?"正在启动游戏…":"正在同步蓝牙对战…",true);
-        game=new GameScreen(this,DataDepot.root(getFilesDir()),round==null?selectedMode:NeoMode.AES_EUR,displayOptions,round);
+        game=new GameScreen(this,DataDepot.root(getFilesDir(),selectedGame),selectedGame,round==null?selectedMode:NeoMode.AES_EUR,displayOptions,round);
         game.setSafeInsets(safeLeft,safeTop,safeRight,safeBottom);
         setCutoutMode();
         stage.addView(game,0,new FrameLayout.LayoutParams(-1,-1));
@@ -179,10 +189,14 @@ public final class Main extends Activity {
             .setView(debug)
             .setPositiveButton("继续对战",(d,w)->{})
             .setNeutralButton("重载游戏",(d,w)->{if(game!=null)game.reload();})
-            .setNegativeButton("退出游戏",(d,w)->finish()).create();
+            .setNegativeButton("返回游戏库",(d,w)->returnToLibrary()).create();
         debug.setOnClickListener(v->{showInputDebug();dialog.dismiss();});
         dialog.setOnDismissListener(d->{pausedMenu=false;if(!isFinishing()&&game!=null)game.active(resumed&&!inputDebug.visible());immersive();});
         dialog.show();
+    }
+    private void returnToLibrary(){
+        if(game!=null){game.shutdown();game=null;}pausedMenu=false;
+        getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);library(null);
     }
     @Override public void onBackPressed(){if(game!=null)pauseMenu();else super.onBackPressed();}
     @Override protected void onPause(){resumed=false;if(loadingScreen!=null)loadingScreen.active(false);if(game!=null)game.active(false);super.onPause();}

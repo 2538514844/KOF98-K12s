@@ -1,0 +1,75 @@
+{
+  "apk": {
+    "version": "0.27-bluetooth-pacing",
+    "apkBytes": 107538431,
+    "apkSha256": "15b6a169184f87f3e1d38db4a775064cb91f63ac7eceabc646a64318671191f6",
+    "certificateSha256": "b8894d0a483815a5bbcb8ae16fcff361d7a9ae41bdf8145817e0aedbb778a6a1",
+    "signatures": [
+      "v2",
+      "v3"
+    ],
+    "zipAlignment": "16KiB",
+    "architecture": "arm64-v8a",
+    "permissions": [
+      "android.permission.ACCESS_FINE_LOCATION",
+      "android.permission.BLUETOOTH",
+      "android.permission.BLUETOOTH_ADMIN",
+      "android.permission.BLUETOOTH_ADVERTISE",
+      "android.permission.BLUETOOTH_CONNECT",
+      "android.permission.BLUETOOTH_SCAN"
+    ],
+    "unchangedPayloadEntriesCompared": 348,
+    "coreSha256": "82637a59dbe07f544be97c79267acafa17ffe3766bcbe0fcee5b6efd540f2e0b",
+    "deviceTested": false,
+    "baselineSha256": "319a3f20ca9d160696d7da76c57d398a3a2466d734a287b80a52d3e456d7d626",
+    "sameSigner": true
+  },
+  "hostTests": {
+    "CenteringRegressionTest": 0,
+    "DisplayFlowTest": 0,
+    "GuideLayoutTest": 0,
+    "TouchReplayTest": 0,
+    "FightPlaybackTest": 0,
+    "FramePresenterTest": 0,
+    "DuelLinkTest": 0,
+    "DuelPacingTest": 0
+  },
+  "androidRobolectric": {
+    "tests": 41,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "twoPeerProtocolWithInjectedDisplayStall": {
+    "transport": "loopback sockets, not Bluetooth radio",
+    "stallAtFrame": 90,
+    "legacyHostStallCompletedFrames": [
+      90,
+      93
+    ],
+    "legacyGuestStallCompletedFrames": [
+      93,
+      90
+    ],
+    "fixedHostStallCompletedFrames": [
+      360,
+      360
+    ],
+    "fixedGuestStallCompletedFrames": [
+      360,
+      360
+    ],
+    "checkedPeerFrames": 2880,
+    "inputMismatches": 0
+  },
+  "presenter": {
+    "offersWhileBlocked": 5000,
+    "shutdownCycles": 30
+  },
+  "androidGameLoopWithSimulatedCoreAndAudio": {
+    "framesCompletedWithFullOrPartialAudioWrites": 61,
+    "briefPauseResume": true,
+    "menuAndReturnToRoom": true
+  },
+  "physicalPhonesTested": false
+}

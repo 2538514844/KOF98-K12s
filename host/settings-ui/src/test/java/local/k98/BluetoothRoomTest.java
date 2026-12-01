@@ -4,10 +4,12 @@ import android.Manifest;
 import android.bluetooth.BluetoothAdapter;
 import android.bluetooth.BluetoothDevice;
 import android.content.Intent;
+import android.app.AlertDialog;
 import android.os.Looper;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import java.util.Collections;
+import java.io.*;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
@@ -17,6 +19,7 @@ import org.robolectric.RobolectricTestRunner;
 import org.robolectric.android.controller.ActivityController;
 import org.robolectric.annotation.Config;
 import org.robolectric.util.ReflectionHelpers;
+import org.robolectric.shadows.ShadowAlertDialog;
 import static org.junit.Assert.*;
 import static org.robolectric.Shadows.shadowOf;
 
@@ -70,5 +73,27 @@ public class BluetoothRoomTest {
         shadowOf(Looper.getMainLooper()).idle();
         assertEquals(3,list.getChildCount());
         assertEquals("Nearby Player · 附近",((Button)list.getChildAt(2)).getText());
+    }
+    @Test public void linkedSettingsMenuKeepsGameActiveAndHomeReturnsToRoom()throws Exception{
+        Main main=activity.get();ReflectionHelpers.callInstanceMethod(main,"releaseLoading");
+        DuelLink link=new DuelLink(new ByteArrayInputStream(new byte[0]),new ByteArrayOutputStream(),()->{},true,false,new DuelLink.Events(){
+            public void lobby(){main.stopDuel();}public void playing(DuelRound r){}public void closed(String reason){}
+        });
+        link.round=new DuelRound(1,false,true,true,link);
+        ReflectionHelpers.setField(room,"link",link);
+        GameScreen game=new GameScreen(main,main.getFilesDir(),NeoMode.AES_EUR,DisplayOptions.DEFAULT,link.round);
+        ReflectionHelpers.setField(main,"game",game);game.active(true);
+        for(int i=0;i<4;i++){
+            ReflectionHelpers.callInstanceMethod(main,"openSettings");
+            AlertDialog menu=ShadowAlertDialog.getLatestAlertDialog();assertTrue(menu.isShowing());
+            assertTrue("linked menu does not pause only one peer",ReflectionHelpers.<Boolean>getField(game,"foreground"));
+            menu.getButton(AlertDialog.BUTTON_POSITIVE).performClick();
+            shadowOf(Looper.getMainLooper()).idle();
+            assertFalse(menu.isShowing());assertSame(game,main.currentGame());
+        }
+        main.onPause();assertFalse(ReflectionHelpers.<Boolean>getField(game,"foreground"));
+        main.onStop();assertNull(link.round);assertNull(main.currentGame());
+        assertTrue("old game stopped on return to room",ReflectionHelpers.<Boolean>getField(game,"dead"));
+        main.onResume();assertNull("background round must not restart itself",main.currentGame());
     }
 }

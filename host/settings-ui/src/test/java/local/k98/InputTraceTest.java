@@ -79,6 +79,31 @@ public class InputTraceTest {
         trace.touch(1,false,2,-1,1,new int[]{0},new float[]{Float.NaN},new float[]{Float.POSITIVE_INFINITY},100,100,"{}");
         JSONObject point=json(trace.snapshot()[1]).getJSONArray("pointers").getJSONObject(0);assertTrue(point.isNull("x"));assertTrue(point.isNull("y"));
     }
+    @Test public void performanceExportExplainsStallsAndRejectsOldRendererCallbacks()throws Exception{
+        InputTrace trace=new InputTrace();trace.start(100,0,"");long poll=trace.poll(42,100,100,0,0,"{}");
+        trace.framePerformance(42,poll,200,90000000,2000000,100000,50000,800);
+        trace.videoPerformance(42,poll,210,500000,100000000);
+        ByteArrayOutputStream zip=new ByteArrayOutputStream();InputTrace.writeZip(zip,trace.snapshot());
+        String[] lines=unzip(zip.toByteArray()).get("trace.jsonl").trim().split("\n");
+        JSONObject perf=json(lines[2]),video=json(lines[3]);
+        assertEquals("frame_perf",perf.getString("type"));assertEquals(poll,perf.getLong("pollId"));
+        assertEquals(90000000,perf.getLong("exchangeNs"));assertEquals(800,perf.getInt("audioDroppedSamples"));
+        assertEquals("video_perf",video.getString("type"));assertEquals(100000000,video.getLong("drawNs"));
+        trace.stop("user",220);trace.start(300,0,"");
+        trace.videoPerformance(42,poll,310,1,1);trace.framePerformance(42,poll,310,1,1,1,1,0);
+        assertEquals("old asynchronous video cannot enter new recording",1,trace.size());
+    }
+    @Test public void lifecycleDurationsAndLinkTimingDoNotCrossTraceSessions()throws Exception{
+        InputTrace trace=new InputTrace();trace.start(1,0,"");long epoch=trace.epoch();
+        long poll=trace.poll(5,2,2,0,0,"{}");
+        trace.phase(epoch,"audio_create",5,3,180000000);
+        trace.linkPerformance(5,poll,4,200000000,"\"delayFrames\":3,\"inputWaitNs\":15");
+        assertEquals("phase_perf",json(trace.snapshot()[2]).getString("type"));
+        assertEquals(3,json(trace.snapshot()[3]).getInt("delayFrames"));
+        trace.stop("user",5);trace.start(6,0,"");
+        trace.phase(epoch,"audio_close",5,7,1);trace.linkPerformance(5,poll,7,1,"\"delayFrames\":2");
+        assertEquals(1,trace.size());
+    }
     private static void both(TouchMotion plain,TouchMotion observed,MotionEvent event){
         try{plain.accept(event);observed.accept(event);}finally{event.recycle();}
     }

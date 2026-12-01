@@ -1,0 +1,101 @@
+{
+  "version": "0.29-kof97",
+  "hostRegressionGroups": 10,
+  "uiTests": 47,
+  "uiFailures": 0,
+  "nativeGames": 2,
+  "nativeHardwareProfilesPerGame": 5,
+  "actualAndroidDeviceTested": false,
+  "actualBluetoothDeviceTested": false,
+  "kof97TextGuideForms": 35,
+  "kof97TextEntriesIncludingCommon": 310,
+  "originalSourceFilesUnchanged": 453,
+  "coreAndRomGate": "real desktop FBNeo + production JNI",
+  "apk": {
+    "version": "0.29-kof97",
+    "apkBytes": 107554891,
+    "apkSha256": "998b3477aed96000b836e4d63e22d3ec97486d134381a93716410bc681f9d347",
+    "certificateSha256": "b8894d0a483815a5bbcb8ae16fcff361d7a9ae41bdf8145817e0aedbb778a6a1",
+    "signatures": [
+      "v2",
+      "v3"
+    ],
+    "zipAlignment": "16KiB",
+    "architecture": "arm64-v8a",
+    "permissions": [
+      "android.permission.ACCESS_FINE_LOCATION",
+      "android.permission.BLUETOOTH",
+      "android.permission.BLUETOOTH_ADMIN",
+      "android.permission.BLUETOOTH_ADVERTISE",
+      "android.permission.BLUETOOTH_CONNECT",
+      "android.permission.BLUETOOTH_SCAN"
+    ],
+    "unchangedPayloadEntriesCompared": 347,
+    "coreSha256": "82637a59dbe07f544be97c79267acafa17ffe3766bcbe0fcee5b6efd540f2e0b",
+    "deviceTested": false,
+    "baselineSha256": "ce4e8068f3836138d926406615a84fa041c79fc6ed38971dd309bbfaefca6102",
+    "sameSigner": true,
+    "kof97OnlyAssetAdded": true
+  },
+  "nativeExecution": [
+    {
+      "command": [
+        "G:\\JetBrains\\CLion 263.6800.10\\bin\\mingw\\bin\\gcc.exe",
+        "-std=c11",
+        "-O2",
+        "-shared",
+        "-IC:\\Program Files\\Eclipse Adoptium\\jdk-21.0.12.101-hotspot\\include",
+        "-IC:\\Program Files\\Eclipse Adoptium\\jdk-21.0.12.101-hotspot\\include\\win32",
+        "-IG:\\vibecoding\\KOF98-K12s-transactions\\kof97-20261201-214058\\worktree\\host",
+        "G:\\vibecoding\\KOF98-K12s-transactions\\kof97-20261201-214058\\worktree\\android\\jni\\front.c",
+        "G:\\vibecoding\\KOF98-K12s-transactions\\kof97-20261201-214058\\gate\\final-native\\probe.c",
+        "G:\\vibecoding\\KOF98-K12s-transactions\\kof97-20261201-214058\\worktree\\host\\fbneo_libretro.dll",
+        "-o",
+        "G:\\vibecoding\\KOF98-K12s-transactions\\kof97-20261201-214058\\gate\\final-native\\k98front.dll"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.12.101-hotspot\\bin\\javac.exe",
+        "-encoding",
+        "UTF-8",
+        "-cp",
+        "G:\\vibecoding\\KOF98-K12s-transactions\\kof97-20261201-214058\\worktree\\android\\build\\classes",
+        "-d",
+        "G:\\vibecoding\\KOF98-K12s-transactions\\kof97-20261201-214058\\gate\\final-native",
+        "G:\\vibecoding\\KOF98-K12s-transactions\\kof97-20261201-214058\\worktree\\host\\DualGameNativeTest.java",
+        "G:\\vibecoding\\KOF98-K12s-transactions\\kof97-20261201-214058\\worktree\\host\\DualGameImportTest.java"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.12.101-hotspot\\bin\\java.exe",
+        "-Djava.library.path=G:\\vibecoding\\KOF98-K12s-transactions\\kof97-20261201-214058\\gate\\final-native",
+        "-cp",
+        "G:\\vibecoding\\KOF98-K12s-transactions\\kof97-20261201-214058\\gate\\final-native;G:\\vibecoding\\KOF98-K12s-transactions\\kof97-20261201-214058\\worktree\\android\\build\\classes",
+        "local.k98.DualGameNativeTest",
+        "G:\\vibecoding\\KOF98-K12s-transactions\\kof97-20261201-214058\\gate\\final-native\\home",
+        "G:\\vibecoding\\KOF98-K12s-transactions\\kof97-20261201-214058\\gate\\final-native"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.12.101-hotspot\\bin\\java.exe",
+        "-Djava.library.path=G:\\vibecoding\\KOF98-K12s-transactions\\kof97-20261201-214058\\gate\\final-native",
+        "-cp",
+        "G:\\vibecoding\\KOF98-K12s-transactions\\kof97-20261201-214058\\gate\\final-native;G:\\vibecoding\\KOF98-K12s-transactions\\kof97-20261201-214058\\worktree\\android\\build\\classes",
+        "local.k98.DualGameImportTest",
+        "G:\\vibecoding\\KOF98-K12s-transactions\\kof97-20261201-214058\\gate\\final-native\\imports",
+        "G:\\vibecoding\\KOF98-K12s-transactions\\kof97-20261201-214058\\downloads\\kof97.zip",
+        "G:\\vibecoding\\KOF98-K12s-transactions\\kof97-20261201-214058\\worktree\\phone\\neogeo.zip",
+        "G:\\vibecoding\\KOF98-K12s-transactions\\kof97-20261201-214058\\worktree\\host\\system\\fbneo\\patched\\neogeo.zip",
+        "G:\\vibecoding\\KOF98-K12s-transactions\\kof97-20261201-214058\\worktree\\release\\KOF97-data.zip"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "deliveredDataPackSha256": "fc214a56810e526a16871ed72bfc951994ab1f91ac044728b8f9eaddf2122769"
+}

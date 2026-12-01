@@ -22,6 +22,7 @@ final class BluetoothRoom {
     private volatile BluetoothSocket socket;
     private volatile DuelLink link;
     private String peer;
+    private GameSpec game=GameSpec.KOF98;
     private final Set<String> listed=new HashSet<>();
     private LinearLayout roomList;
     private TextView scanStatus;
@@ -30,7 +31,7 @@ final class BluetoothRoom {
         adapter=manager==null?null:manager.getAdapter();
     }
     void open(){
-        close();active=true;
+        close();game=main.selectedGame();active=true;
         if(adapter==null){error("这台设备没有蓝牙适配器");return;}
         String[] permissions=Build.VERSION.SDK_INT>=31?new String[]{Manifest.permission.BLUETOOTH_CONNECT,
             Manifest.permission.BLUETOOTH_SCAN,Manifest.permission.BLUETOOTH_ADVERTISE}:new String[]{Manifest.permission.ACCESS_FINE_LOCATION};
@@ -82,7 +83,7 @@ final class BluetoothRoom {
     }
     private void host(boolean teams){
         team=teams;final int token=generation;
-        try{server=adapter.listenUsingRfcommWithServiceRecord("KOF98 Duel",SERVICE);}
+        try{server=adapter.listenUsingRfcommWithServiceRecord(game.title+" Duel",SERVICE);}
         catch(IOException|SecurityException e){error("蓝牙房间创建失败");return;}
         BluetoothServerSocket listener=server;
         new Thread(()->{
@@ -163,7 +164,7 @@ final class BluetoothRoom {
                 public void lobby(){ui(token,()->{if(link.round==null){main.stopDuel();lobbyPage();}});}
                 public void playing(DuelRound round){ui(token,()->{if(link.round==round){dismiss();main.playDuel(round);}});}
                 public void closed(String reason){ui(token,()->error(reason));}
-            });link=next;
+            },game);link=next;
         }
         next.run();
     }
@@ -172,10 +173,11 @@ final class BluetoothRoom {
     private void lobbyPage(){
         DuelLink l=link;
         String mine=adapter.getName();if(mine==null)mine="本机";mine+="（我）";
-        String text="1P 左侧　"+(l.localP1()?mine:peer)+"\n2P 右侧　"+(l.localP1()?peer:mine);
+        String text=game.title+"\n1P 左侧　"+(l.localP1()?mine:peer)+"\n2P 右侧　"+(l.localP1()?peer:mine);
         AlertDialog.Builder b=new AlertDialog.Builder(main).setTitle(l.team?"团队竞技 · 蓝牙房间":"单挑 · 蓝牙房间")
             .setNegativeButton("离开房间",(d,i)->close());
-        if(l.offer==0){
+        if(l.preparing){text+="\n正在检查双方连接，请稍候…";}
+        else if(l.offer==0){
             if(l.host)b.setPositiveButton("开打",(d,i)->l.start());else text+="\n等待房主开打";
             b.setNeutralButton("交换左右",(d,i)->l.swap());
         }else if(l.offer==(l.host?2:1)){
@@ -192,7 +194,7 @@ final class BluetoothRoom {
             .setPositiveButton("继续",(d,i)->{}).setNeutralButton("双方返回房间",(d,i)->l.returnToRoom())
             .setNegativeButton("离开房间",(d,i)->{close();main.stopDuel();}).show();
     }
-    void background(){if(link!=null&&link.round!=null)link.returnToRoom();}
+    void background(){if(link!=null){link.cancelPreparation();if(link.round!=null)link.returnToRoom();}}
     void roundFailed(String msg){if(link!=null)link.returnToRoom();main.note(msg);}
     private void error(String message){close();main.stopDuel();main.note(message);}
     private static void quietClose(Closeable c){if(c!=null)try{c.close();}catch(IOException ignored){}}

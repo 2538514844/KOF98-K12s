@@ -13,7 +13,12 @@ final class DataDepot {
     private static final int[] lengths={41697980,1094595,38056};
     private static final String[] hashes={"a291a96ac94e9777497daed69cd186bc4b84f9b7d4ab0ce45b77791d1002b50b","213bbfacbace63c57e631ac33cc129816d1649bb4020e01c7f2fec686fcadd18","e421b42c3744e11725d08ce6cca01d86c3a1ae5e844fa6082c5e31582c42b4a9"};
     interface Monitor { void progress(int percent); }
-    static File root(File home){return new File(home,"game");}
+    static File root(File home){return root(home,GameSpec.KOF98);}
+    static File root(File home,GameSpec game){return game.root(home);}
+    static boolean ready(File home,GameSpec game){return game==GameSpec.KOF98?ready(home):GameData97.ready(home,game);}
+    static synchronized void install(File home,GameSpec game,InputStream source,Monitor monitor)throws IOException{
+        if(game==GameSpec.KOF98)install(home,source,monitor);else GameData97.install(home,game,source,monitor);
+    }
     static boolean ready(File home){File base=root(home);for(int i=0;i<names.length;i++){File f=new File(base,names[i]);if(!f.isFile()||f.length()!=lengths[i])return false;}return true;}
     private static void mkdir(File f) throws IOException {if(!f.isDirectory()&&!f.mkdirs())throw new IOException("无法建立游戏目录，请检查剩余空间。");}
     private static void clear(File f) throws IOException {if(!f.exists())return;if(f.isDirectory()){File[] all=f.listFiles();if(all==null)throw new IOException("无法读取临时目录。");for(File c:all)clear(c);}if(!f.delete())throw new IOException("无法清理临时文件。");}

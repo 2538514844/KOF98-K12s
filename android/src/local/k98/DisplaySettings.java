@@ -41,6 +41,10 @@ final class DisplaySettings {
     }
     static AlertDialog build(Context context, DisplayOptions current, boolean arcade, ControlEditor.Screen screen,
                              Consumer<DisplayOptions> apply,Runnable debug) {
+        return build(context,current,arcade,screen,apply,debug,GameSpec.KOF98);
+    }
+    static AlertDialog build(Context context,DisplayOptions current,boolean arcade,ControlEditor.Screen screen,
+                             Consumer<DisplayOptions> apply,Runnable debug,GameSpec game){
         ScrollView scroll = new ScrollView(context);
         LinearLayout body = new LinearLayout(context);
         body.setOrientation(LinearLayout.VERTICAL);
@@ -48,7 +52,7 @@ final class DisplaySettings {
         scroll.addView(body);
         final ControlProfile[] draft={current.profile};
         LinearLayout links=new LinearLayout(context);
-        Button guide=new Button(context);guide.setText("出招表预览");
+        Button guide=new Button(context);guide.setText(game!=GameSpec.KOF98?"97文字出招表":"出招表预览");
         Button edit=new Button(context);edit.setText("按键布局");
         links.addView(guide,new LinearLayout.LayoutParams(0,-2,1));links.addView(edit,new LinearLayout.LayoutParams(0,-2,1));body.addView(links);
         if(debug!=null){Button trace=new Button(context);trace.setText("输入调试");trace.setOnClickListener(v->debug.run());body.addView(trace);}
@@ -95,7 +99,7 @@ final class DisplaySettings {
             public void onStopTrackingTouch(SeekBar bar) {}
         });
         refresh.run();
-        guide.setOnClickListener(v->MoveGuide.open(guide,new DisplayOptions(full.isChecked(),aspect.isChecked(),slider.getProgress(),draft[0]),screen,arcade));
+        guide.setOnClickListener(v->{if(game!=GameSpec.KOF98)TextMoveGuide.open(guide,game);else MoveGuide.open(guide,new DisplayOptions(full.isChecked(),aspect.isChecked(),slider.getProgress(),draft[0]),screen,arcade);});
         edit.setOnClickListener(v->ControlEditor.open(edit,new DisplayOptions(full.isChecked(),aspect.isChecked(),slider.getProgress(),draft[0]),screen,p->{draft[0]=p;refresh.run();}));
         return new AlertDialog.Builder(context).setTitle("游戏设置").setView(scroll)
             .setPositiveButton("应用",(dialog,which) -> apply.accept(

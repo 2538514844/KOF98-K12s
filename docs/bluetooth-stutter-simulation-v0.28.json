@@ -1,0 +1,1976 @@
+{
+  "date": "2026-11-24",
+  "deviceTested": false,
+  "method": "Two independent JVMs running production GameScreen/DuelLink/DuelRound. Robolectric API 28; mock native core and audio; ordered delayed loopback transport including preflight probes.",
+  "targetFps": 60,
+  "framesPerPeerPerCase": 360,
+  "framesChecked": 17280,
+  "baseline": "Uncommitted v0.27 class snapshot captured before v0.28 edits",
+  "versions": {
+    "v027": {
+      "method": "Two JVMs, actual GameScreen + DuelLink + DuelRound; simulated native core/audio and ordered delayed socket delivery; 60 fps target.",
+      "deviceTested": false,
+      "version": "baseline",
+      "coreModel": "1ms busy work; core_slow uses 22ms",
+      "cases": {
+        "baseline": {
+          "host": {
+            "selectedDelay": 2,
+            "before": {
+              "frames": 55,
+              "fps": 60.21,
+              "maxGapMs": 31.73,
+              "p95GapMs": 20.85,
+              "over25ms": 3,
+              "over50ms": 0
+            },
+            "trigger": {
+              "frames": 50,
+              "fps": 60.37,
+              "maxGapMs": 42.61,
+              "p95GapMs": 25.12,
+              "over25ms": 4,
+              "over50ms": 0
+            },
+            "after": {
+              "frames": 175,
+              "fps": 60.06,
+              "maxGapMs": 37.7,
+              "p95GapMs": 27.01,
+              "over25ms": 10,
+              "over50ms": 0
+            },
+            "inputMismatches": [],
+            "events": [
+              {
+                "event": "selected_delay_2",
+                "frame": "0",
+                "timeNs": "241260416292100"
+              }
+            ],
+            "framesChecked": 360
+          },
+          "guest": {
+            "selectedDelay": 2,
+            "before": {
+              "frames": 55,
+              "fps": 60.27,
+              "maxGapMs": 32.76,
+              "p95GapMs": 20.49,
+              "over25ms": 3,
+              "over50ms": 0
+            },
+            "trigger": {
+              "frames": 50,
+              "fps": 60.31,
+              "maxGapMs": 42.33,
+              "p95GapMs": 24.44,
+              "over25ms": 3,
+              "over50ms": 0
+            },
+            "after": {
+              "frames": 175,
+              "fps": 60.05,
+              "maxGapMs": 37.13,
+              "p95GapMs": 27.06,
+              "over25ms": 10,
+              "over50ms": 0
+            },
+            "inputMismatches": [],
+            "events": [
+              {
+                "event": "selected_delay_2",
+                "frame": "0",
+                "timeNs": "241260428825500"
+              }
+            ],
+            "framesChecked": 360
+          }
+        },
+        "steady_medium": {
+          "host": {
+            "selectedDelay": 2,
+            "before": {
+              "frames": 55,
+              "fps": 59.85,
+              "maxGapMs": 31.59,
+              "p95GapMs": 30.41,
+              "over25ms": 11,
+              "over50ms": 0
+            },
+            "trigger": {
+              "frames": 50,
+              "fps": 60.88,
+              "maxGapMs": 32.17,
+              "p95GapMs": 30.48,
+              "over25ms": 10,
+              "over50ms": 0
+            },
+            "after": {
+              "frames": 175,
+              "fps": 60.25,
+              "maxGapMs": 31.7,
+              "p95GapMs": 30.8,
+              "over25ms": 40,
+              "over50ms": 0
+            },
+            "inputMismatches": [],
+            "events": [
+              {
+                "event": "selected_delay_2",
+                "frame": "0",
+                "timeNs": "241266971363400"
+              }
+            ],
+            "framesChecked": 360
+          },
+          "guest": {
+            "selectedDelay": 2,
+            "before": {
+              "frames": 55,
+              "fps": 59.83,
+              "maxGapMs": 31.73,
+              "p95GapMs": 25.62,
+              "over25ms": 5,
+              "over50ms": 0
+            },
+            "trigger": {
+              "frames": 50,
+              "fps": 60.03,
+              "maxGapMs": 31.38,
+              "p95GapMs": 25.0,
+              "over25ms": 4,
+              "over50ms": 0
+            },
+            "after": {
+              "frames": 175,
+              "fps": 59.93,
+              "maxGapMs": 34.15,
+              "p95GapMs": 30.46,
+              "over25ms": 21,
+              "over50ms": 0
+            },
+            "inputMismatches": [],
+            "events": [
+              {
+                "event": "selected_delay_2",
+                "frame": "0",
+                "timeNs": "241267018989200"
+              }
+            ],
+            "framesChecked": 360
+          }
+        },
+        "steady_slow": {
+          "host": {
+            "selectedDelay": 2,
+            "before": {
+              "frames": 55,
+              "fps": 44.27,
+              "maxGapMs": 65.81,
+              "p95GapMs": 61.73,
+              "over25ms": 16,
+              "over50ms": 4
+            },
+            "trigger": {
+              "frames": 50,
+              "fps": 46.56,
+              "maxGapMs": 50.66,
+              "p95GapMs": 45.42,
+              "over25ms": 16,
+              "over50ms": 1
+            },
+            "after": {
+              "frames": 175,
+              "fps": 45.34,
+              "maxGapMs": 49.53,
+              "p95GapMs": 46.59,
+              "over25ms": 62,
+              "over50ms": 0
+            },
+            "inputMismatches": [],
+            "events": [
+              {
+                "event": "selected_delay_2",
+                "frame": "0",
+                "timeNs": "241273203803900"
+              }
+            ],
+            "framesChecked": 360
+          },
+          "guest": {
+            "selectedDelay": 2,
+            "before": {
+              "frames": 55,
+              "fps": 44.23,
+              "maxGapMs": 63.91,
+              "p95GapMs": 48.82,
+              "over25ms": 16,
+              "over50ms": 3
+            },
+            "trigger": {
+              "frames": 50,
+              "fps": 45.97,
+              "maxGapMs": 50.06,
+              "p95GapMs": 47.23,
+              "over25ms": 15,
+              "over50ms": 1
+            },
+            "after": {
+              "frames": 175,
+              "fps": 45.44,
+              "maxGapMs": 61.41,
+              "p95GapMs": 46.6,
+              "over25ms": 64,
+              "over50ms": 3
+            },
+            "inputMismatches": [],
+            "events": [
+              {
+                "event": "selected_delay_2",
+                "frame": "0",
+                "timeNs": "241273273896000"
+              }
+            ],
+            "framesChecked": 360
+          }
+        },
+        "probed_jitter": {
+          "host": {
+            "selectedDelay": 2,
+            "before": {
+              "frames": 55,
+              "fps": 60.08,
+              "maxGapMs": 32.21,
+              "p95GapMs": 25.41,
+              "over25ms": 4,
+              "over50ms": 0
+            },
+            "trigger": {
+              "frames": 50,
+              "fps": 60.51,
+              "maxGapMs": 48.17,
+              "p95GapMs": 30.02,
+              "over25ms": 5,
+              "over50ms": 0
+            },
+            "after": {
+              "frames": 175,
+              "fps": 59.98,
+              "maxGapMs": 46.76,
+              "p95GapMs": 30.57,
+              "over25ms": 13,
+              "over50ms": 0
+            },
+            "inputMismatches": [],
+            "events": [
+              {
+                "event": "selected_delay_2",
+                "frame": "0",
+                "timeNs": "241281371200400"
+              }
+            ],
+            "framesChecked": 360
+          },
+          "guest": {
+            "selectedDelay": 2,
+            "before": {
+              "frames": 55,
+              "fps": 60.12,
+              "maxGapMs": 32.2,
+              "p95GapMs": 25.42,
+              "over25ms": 4,
+              "over50ms": 0
+            },
+            "trigger": {
+              "frames": 50,
+              "fps": 60.5,
+              "maxGapMs": 56.09,
+              "p95GapMs": 29.74,
+              "over25ms": 4,
+              "over50ms": 1
+            },
+            "after": {
+              "frames": 175,
+              "fps": 59.96,
+              "maxGapMs": 62.72,
+              "p95GapMs": 30.68,
+              "over25ms": 13,
+              "over50ms": 3
+            },
+            "inputMismatches": [],
+            "events": [
+              {
+                "event": "selected_delay_2",
+                "frame": "0",
+                "timeNs": "241281385599000"
+              }
+            ],
+            "framesChecked": 360
+          }
+        },
+        "menu_only": {
+          "host": {
+            "selectedDelay": 2,
+            "before": {
+              "frames": 55,
+              "fps": 59.51,
+              "maxGapMs": 30.68,
+              "p95GapMs": 29.28,
+              "over25ms": 4,
+              "over50ms": 0
+            },
+            "trigger": {
+              "frames": 50,
+              "fps": 60.49,
+              "maxGapMs": 32.69,
+              "p95GapMs": 19.86,
+              "over25ms": 3,
+              "over50ms": 0
+            },
+            "after": {
+              "frames": 175,
+              "fps": 59.75,
+              "maxGapMs": 38.05,
+              "p95GapMs": 28.05,
+              "over25ms": 11,
+              "over50ms": 0
+            },
+            "inputMismatches": [],
+            "events": [
+              {
+                "event": "selected_delay_2",
+                "frame": "0",
+                "timeNs": "241287545687100"
+              },
+              {
+                "event": "menu_open",
+                "frame": "90",
+                "timeNs": "241289035787000"
+              },
+              {
+                "event": "menu_close",
+                "frame": "103",
+                "timeNs": "241289250410300"
+              },
+              {
+                "event": "menu_open",
+                "frame": "120",
+                "timeNs": "241289543973500"
+              },
+              {
+                "event": "menu_close",
+                "frame": "127",
+                "timeNs": "241289663493500"
+              },
+              {
+                "event": "menu_open",
+                "frame": "150",
+                "timeNs": "241290031685600"
+              },
+              {
+                "event": "menu_close",
+                "frame": "158",
+                "timeNs": "241290176120700"
+              }
+            ],
+            "framesChecked": 360
+          },
+          "guest": {
+            "selectedDelay": 2,
+            "before": {
+              "frames": 55,
+              "fps": 59.49,
+              "maxGapMs": 31.26,
+              "p95GapMs": 30.65,
+              "over25ms": 4,
+              "over50ms": 0
+            },
+            "trigger": {
+              "frames": 50,
+              "fps": 60.49,
+              "maxGapMs": 32.02,
+              "p95GapMs": 30.79,
+              "over25ms": 4,
+              "over50ms": 0
+            },
+            "after": {
+              "frames": 175,
+              "fps": 60.05,
+              "maxGapMs": 38.12,
+              "p95GapMs": 30.64,
+              "over25ms": 13,
+              "over50ms": 0
+            },
+            "inputMismatches": [],
+            "events": [
+              {
+                "event": "selected_delay_2",
+                "frame": "0",
+                "timeNs": "241287562219700"
+              }
+            ],
+            "framesChecked": 360
+          }
+        },
+        "pause_only": {
+          "host": {
+            "selectedDelay": 2,
+            "before": {
+              "frames": 55,
+              "fps": 60.55,
+              "maxGapMs": 28.42,
+              "p95GapMs": 19.1,
+              "over25ms": 3,
+              "over50ms": 0
+            },
+            "trigger": {
+              "frames": 50,
+              "fps": 50.64,
+              "maxGapMs": 159.07,
+              "p95GapMs": 31.67,
+              "over25ms": 5,
+              "over50ms": 1
+            },
+            "after": {
+              "frames": 175,
+              "fps": 60.07,
+              "maxGapMs": 44.99,
+              "p95GapMs": 31.39,
+              "over25ms": 13,
+              "over50ms": 0
+            },
+            "inputMismatches": [],
+            "events": [
+              {
+                "event": "selected_delay_2",
+                "frame": "0",
+                "timeNs": "241293657321900"
+              },
+              {
+                "event": "pause",
+                "frame": "90",
+                "timeNs": "241295156590000"
+              },
+              {
+                "event": "resume",
+                "frame": "90",
+                "timeNs": "241295312414300"
+              }
+            ],
+            "framesChecked": 360
+          },
+          "guest": {
+            "selectedDelay": 2,
+            "before": {
+              "frames": 55,
+              "fps": 60.53,
+              "maxGapMs": 30.97,
+              "p95GapMs": 18.91,
+              "over25ms": 3,
+              "over50ms": 0
+            },
+            "trigger": {
+              "frames": 50,
+              "fps": 52.25,
+              "maxGapMs": 124.87,
+              "p95GapMs": 31.48,
+              "over25ms": 5,
+              "over50ms": 1
+            },
+            "after": {
+              "frames": 175,
+              "fps": 60.07,
+              "maxGapMs": 45.3,
+              "p95GapMs": 31.19,
+              "over25ms": 13,
+              "over50ms": 0
+            },
+            "inputMismatches": [],
+            "events": [
+              {
+                "event": "selected_delay_2",
+                "frame": "0",
+                "timeNs": "241293671502600"
+              }
+            ],
+            "framesChecked": 360
+          }
+        },
+        "both_pause": {
+          "host": {
+            "selectedDelay": 2,
+            "before": {
+              "frames": 55,
+              "fps": 59.9,
+              "maxGapMs": 23.47,
+              "p95GapMs": 19.96,
+              "over25ms": 0,
+              "over50ms": 0
+            },
+            "trigger": {
+              "frames": 50,
+              "fps": 50.81,
+              "maxGapMs": 160.21,
+              "p95GapMs": 25.88,
+              "over25ms": 4,
+              "over50ms": 1
+            },
+            "after": {
+              "frames": 175,
+              "fps": 59.91,
+              "maxGapMs": 32.39,
+              "p95GapMs": 29.87,
+              "over25ms": 13,
+              "over50ms": 0
+            },
+            "inputMismatches": [],
+            "events": [
+              {
+                "event": "selected_delay_2",
+                "frame": "0",
+                "timeNs": "241299921984700"
+              },
+              {
+                "event": "pause",
+                "frame": "90",
+                "timeNs": "241301410222500"
+              },
+              {
+                "event": "resume",
+                "frame": "90",
+                "timeNs": "241301567245200"
+              }
+            ],
+            "framesChecked": 360
+          },
+          "guest": {
+            "selectedDelay": 2,
+            "before": {
+              "frames": 55,
+              "fps": 60.03,
+              "maxGapMs": 19.92,
+              "p95GapMs": 17.79,
+              "over25ms": 0,
+              "over50ms": 0
+            },
+            "trigger": {
+              "frames": 50,
+              "fps": 50.85,
+              "maxGapMs": 159.0,
+              "p95GapMs": 25.67,
+              "over25ms": 4,
+              "over50ms": 1
+            },
+            "after": {
+              "frames": 175,
+              "fps": 59.92,
+              "maxGapMs": 32.03,
+              "p95GapMs": 30.05,
+              "over25ms": 14,
+              "over50ms": 0
+            },
+            "inputMismatches": [],
+            "events": [
+              {
+                "event": "selected_delay_2",
+                "frame": "0",
+                "timeNs": "241299938362500"
+              },
+              {
+                "event": "pause",
+                "frame": "90",
+                "timeNs": "241301426490900"
+              },
+              {
+                "event": "resume",
+                "frame": "90",
+                "timeNs": "241301582894500"
+              }
+            ],
+            "framesChecked": 360
+          }
+        },
+        "audio_resume": {
+          "host": {
+            "selectedDelay": 2,
+            "before": {
+              "frames": 55,
+              "fps": 60.35,
+              "maxGapMs": 31.36,
+              "p95GapMs": 30.02,
+              "over25ms": 4,
+              "over50ms": 0
+            },
+            "trigger": {
+              "frames": 50,
+              "fps": 46.5,
+              "maxGapMs": 238.39,
+              "p95GapMs": 31.01,
+              "over25ms": 6,
+              "over50ms": 1
+            },
+            "after": {
+              "frames": 175,
+              "fps": 59.81,
+              "maxGapMs": 32.29,
+              "p95GapMs": 31.12,
+              "over25ms": 13,
+              "over50ms": 0
+            },
+            "inputMismatches": [],
+            "events": [
+              {
+                "event": "selected_delay_2",
+                "frame": "0",
+                "timeNs": "241306242136000"
+              },
+              {
+                "event": "pause",
+                "frame": "90",
+                "timeNs": "241307745878000"
+              },
+              {
+                "event": "resume",
+                "frame": "91",
+                "timeNs": "241307810969400"
+              },
+              {
+                "event": "audio_rebuild_start",
+                "frame": "91",
+                "timeNs": "241307811873300"
+              },
+              {
+                "event": "audio_rebuild_end",
+                "frame": "91",
+                "timeNs": "241307997641500"
+              }
+            ],
+            "framesChecked": 360
+          },
+          "guest": {
+            "selectedDelay": 2,
+            "before": {
+              "frames": 55,
+              "fps": 60.37,
+              "maxGapMs": 31.03,
+              "p95GapMs": 30.7,
+              "over25ms": 4,
+              "over50ms": 0
+            },
+            "trigger": {
+              "frames": 50,
+              "fps": 48.57,
+              "maxGapMs": 202.65,
+              "p95GapMs": 30.94,
+              "over25ms": 5,
+              "over50ms": 1
+            },
+            "after": {
+              "frames": 175,
+              "fps": 59.8,
+              "maxGapMs": 32.16,
+              "p95GapMs": 31.25,
+              "over25ms": 13,
+              "over50ms": 0
+            },
+            "inputMismatches": [],
+            "events": [
+              {
+                "event": "selected_delay_2",
+                "frame": "0",
+                "timeNs": "241306264291000"
+              }
+            ],
+            "framesChecked": 360
+          }
+        },
+        "radio_jitter": {
+          "host": {
+            "selectedDelay": 2,
+            "before": {
+              "frames": 55,
+              "fps": 59.14,
+              "maxGapMs": 31.46,
+              "p95GapMs": 25.71,
+              "over25ms": 4,
+              "over50ms": 0
+            },
+            "trigger": {
+              "frames": 50,
+              "fps": 60.35,
+              "maxGapMs": 45.79,
+              "p95GapMs": 23.02,
+              "over25ms": 2,
+              "over50ms": 0
+            },
+            "after": {
+              "frames": 175,
+              "fps": 60.03,
+              "maxGapMs": 47.66,
+              "p95GapMs": 31.13,
+              "over25ms": 14,
+              "over50ms": 0
+            },
+            "inputMismatches": [],
+            "events": [
+              {
+                "event": "selected_delay_2",
+                "frame": "0",
+                "timeNs": "241312561163200"
+              }
+            ],
+            "framesChecked": 360
+          },
+          "guest": {
+            "selectedDelay": 2,
+            "before": {
+              "frames": 55,
+              "fps": 60.1,
+              "maxGapMs": 31.77,
+              "p95GapMs": 19.86,
+              "over25ms": 3,
+              "over50ms": 0
+            },
+            "trigger": {
+              "frames": 50,
+              "fps": 60.36,
+              "maxGapMs": 61.44,
+              "p95GapMs": 23.04,
+              "over25ms": 2,
+              "over50ms": 1
+            },
+            "after": {
+              "frames": 175,
+              "fps": 60.03,
+              "maxGapMs": 62.39,
+              "p95GapMs": 30.87,
+              "over25ms": 14,
+              "over50ms": 2
+            },
+            "inputMismatches": [],
+            "events": [
+              {
+                "event": "selected_delay_2",
+                "frame": "0",
+                "timeNs": "241312579813300"
+              }
+            ],
+            "framesChecked": 360
+          }
+        },
+        "latency_change": {
+          "host": {
+            "selectedDelay": 2,
+            "before": {
+              "frames": 55,
+              "fps": 59.91,
+              "maxGapMs": 31.38,
+              "p95GapMs": 27.45,
+              "over25ms": 4,
+              "over50ms": 0
+            },
+            "trigger": {
+              "frames": 50,
+              "fps": 46.81,
+              "maxGapMs": 62.67,
+              "p95GapMs": 49.56,
+              "over25ms": 10,
+              "over50ms": 2
+            },
+            "after": {
+              "frames": 175,
+              "fps": 45.8,
+              "maxGapMs": 62.7,
+              "p95GapMs": 46.82,
+              "over25ms": 56,
+              "over50ms": 3
+            },
+            "inputMismatches": [],
+            "events": [
+              {
+                "event": "selected_delay_2",
+                "frame": "0",
+                "timeNs": "241318698933100"
+              }
+            ],
+            "framesChecked": 360
+          },
+          "guest": {
+            "selectedDelay": 2,
+            "before": {
+              "frames": 55,
+              "fps": 59.94,
+              "maxGapMs": 31.85,
+              "p95GapMs": 27.53,
+              "over25ms": 4,
+              "over50ms": 0
+            },
+            "trigger": {
+              "frames": 50,
+              "fps": 48.15,
+              "maxGapMs": 50.24,
+              "p95GapMs": 48.33,
+              "over25ms": 11,
+              "over50ms": 1
+            },
+            "after": {
+              "frames": 175,
+              "fps": 45.43,
+              "maxGapMs": 62.96,
+              "p95GapMs": 48.09,
+              "over25ms": 55,
+              "over50ms": 3
+            },
+            "inputMismatches": [],
+            "events": [
+              {
+                "event": "selected_delay_2",
+                "frame": "0",
+                "timeNs": "241318715818900"
+              }
+            ],
+            "framesChecked": 360
+          }
+        },
+        "core_slow": {
+          "host": {
+            "selectedDelay": 2,
+            "before": {
+              "frames": 55,
+              "fps": 59.74,
+              "maxGapMs": 31.65,
+              "p95GapMs": 21.9,
+              "over25ms": 3,
+              "over50ms": 0
+            },
+            "trigger": {
+              "frames": 50,
+              "fps": 46.08,
+              "maxGapMs": 36.29,
+              "p95GapMs": 22.14,
+              "over25ms": 1,
+              "over50ms": 0
+            },
+            "after": {
+              "frames": 175,
+              "fps": 45.28,
+              "maxGapMs": 22.22,
+              "p95GapMs": 22.11,
+              "over25ms": 0,
+              "over50ms": 0
+            },
+            "inputMismatches": [],
+            "events": [
+              {
+                "event": "selected_delay_2",
+                "frame": "0",
+                "timeNs": "241326272896800"
+              }
+            ],
+            "framesChecked": 360
+          },
+          "guest": {
+            "selectedDelay": 2,
+            "before": {
+              "frames": 55,
+              "fps": 59.76,
+              "maxGapMs": 32.29,
+              "p95GapMs": 21.83,
+              "over25ms": 3,
+              "over50ms": 0
+            },
+            "trigger": {
+              "frames": 50,
+              "fps": 49.26,
+              "maxGapMs": 31.93,
+              "p95GapMs": 31.34,
+              "over25ms": 15,
+              "over50ms": 0
+            },
+            "after": {
+              "frames": 175,
+              "fps": 45.23,
+              "maxGapMs": 35.8,
+              "p95GapMs": 31.69,
+              "over25ms": 73,
+              "over50ms": 0
+            },
+            "inputMismatches": [],
+            "events": [
+              {
+                "event": "selected_delay_2",
+                "frame": "0",
+                "timeNs": "241326286661300"
+              }
+            ],
+            "framesChecked": 360
+          }
+        },
+        "home_rematch": {
+          "host": {
+            "selectedDelay": 2,
+            "framesChecked": 360,
+            "before": {
+              "frames": 55,
+              "fps": 59.81,
+              "maxGapMs": 31.93,
+              "p95GapMs": 19.92,
+              "over25ms": 2,
+              "over50ms": 0
+            },
+            "trigger": {
+              "frames": 50,
+              "fps": 60.27,
+              "maxGapMs": 31.07,
+              "p95GapMs": 18.95,
+              "over25ms": 1,
+              "over50ms": 0
+            },
+            "after": {
+              "frames": 175,
+              "fps": 60.04,
+              "maxGapMs": 39.4,
+              "p95GapMs": 20.42,
+              "over25ms": 6,
+              "over50ms": 0
+            },
+            "inputMismatches": [],
+            "events": [
+              {
+                "event": "selected_delay_2",
+                "frame": "0",
+                "timeNs": "241462998156400"
+              }
+            ]
+          },
+          "guest": {
+            "selectedDelay": 2,
+            "framesChecked": 360,
+            "before": {
+              "frames": 55,
+              "fps": 59.82,
+              "maxGapMs": 32.41,
+              "p95GapMs": 19.68,
+              "over25ms": 2,
+              "over50ms": 0
+            },
+            "trigger": {
+              "frames": 50,
+              "fps": 60.23,
+              "maxGapMs": 31.79,
+              "p95GapMs": 19.02,
+              "over25ms": 1,
+              "over50ms": 0
+            },
+            "after": {
+              "frames": 175,
+              "fps": 60.04,
+              "maxGapMs": 38.72,
+              "p95GapMs": 20.04,
+              "over25ms": 6,
+              "over50ms": 0
+            },
+            "inputMismatches": [],
+            "events": [
+              {
+                "event": "selected_delay_2",
+                "frame": "0",
+                "timeNs": "241463021742600"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "v028": {
+      "method": "Two JVMs, actual GameScreen + DuelLink + DuelRound; simulated native core/audio and ordered delayed socket delivery; 60 fps target.",
+      "deviceTested": false,
+      "version": "current",
+      "coreModel": "1ms busy work; core_slow uses 22ms",
+      "cases": {
+        "baseline": {
+          "host": {
+            "selectedDelay": 2,
+            "before": {
+              "frames": 55,
+              "fps": 59.81,
+              "maxGapMs": 31.7,
+              "p95GapMs": 21.06,
+              "over25ms": 3,
+              "over50ms": 0
+            },
+            "trigger": {
+              "frames": 50,
+              "fps": 59.87,
+              "maxGapMs": 31.67,
+              "p95GapMs": 26.63,
+              "over25ms": 4,
+              "over50ms": 0
+            },
+            "after": {
+              "frames": 175,
+              "fps": 59.96,
+              "maxGapMs": 31.77,
+              "p95GapMs": 31.03,
+              "over25ms": 14,
+              "over50ms": 0
+            },
+            "inputMismatches": [],
+            "events": [
+              {
+                "event": "selected_delay_2",
+                "frame": "0",
+                "timeNs": "241117565364800"
+              }
+            ],
+            "framesChecked": 360
+          },
+          "guest": {
+            "selectedDelay": 2,
+            "before": {
+              "frames": 55,
+              "fps": 59.82,
+              "maxGapMs": 31.46,
+              "p95GapMs": 21.2,
+              "over25ms": 2,
+              "over50ms": 0
+            },
+            "trigger": {
+              "frames": 50,
+              "fps": 59.86,
+              "maxGapMs": 42.43,
+              "p95GapMs": 17.3,
+              "over25ms": 3,
+              "over50ms": 0
+            },
+            "after": {
+              "frames": 175,
+              "fps": 59.97,
+              "maxGapMs": 31.87,
+              "p95GapMs": 23.48,
+              "over25ms": 8,
+              "over50ms": 0
+            },
+            "inputMismatches": [],
+            "events": [
+              {
+                "event": "selected_delay_2",
+                "frame": "0",
+                "timeNs": "241117586944400"
+              }
+            ],
+            "framesChecked": 360
+          }
+        },
+        "steady_medium": {
+          "host": {
+            "selectedDelay": 3,
+            "before": {
+              "frames": 55,
+              "fps": 59.87,
+              "maxGapMs": 31.84,
+              "p95GapMs": 30.54,
+              "over25ms": 4,
+              "over50ms": 0
+            },
+            "trigger": {
+              "frames": 50,
+              "fps": 59.79,
+              "maxGapMs": 31.24,
+              "p95GapMs": 29.97,
+              "over25ms": 4,
+              "over50ms": 0
+            },
+            "after": {
+              "frames": 175,
+              "fps": 59.87,
+              "maxGapMs": 31.59,
+              "p95GapMs": 30.84,
+              "over25ms": 13,
+              "over50ms": 0
+            },
+            "inputMismatches": [],
+            "events": [
+              {
+                "event": "selected_delay_3",
+                "frame": "0",
+                "timeNs": "241125351220700"
+              }
+            ],
+            "framesChecked": 360
+          },
+          "guest": {
+            "selectedDelay": 3,
+            "before": {
+              "frames": 55,
+              "fps": 60.87,
+              "maxGapMs": 31.84,
+              "p95GapMs": 16.74,
+              "over25ms": 3,
+              "over50ms": 0
+            },
+            "trigger": {
+              "frames": 50,
+              "fps": 59.77,
+              "maxGapMs": 31.49,
+              "p95GapMs": 30.74,
+              "over25ms": 4,
+              "over50ms": 0
+            },
+            "after": {
+              "frames": 175,
+              "fps": 60.19,
+              "maxGapMs": 31.69,
+              "p95GapMs": 30.53,
+              "over25ms": 12,
+              "over50ms": 0
+            },
+            "inputMismatches": [],
+            "events": [
+              {
+                "event": "selected_delay_3",
+                "frame": "0",
+                "timeNs": "241125386456600"
+              }
+            ],
+            "framesChecked": 360
+          }
+        },
+        "steady_slow": {
+          "host": {
+            "selectedDelay": 4,
+            "before": {
+              "frames": 55,
+              "fps": 60.09,
+              "maxGapMs": 31.0,
+              "p95GapMs": 30.45,
+              "over25ms": 4,
+              "over50ms": 0
+            },
+            "trigger": {
+              "frames": 50,
+              "fps": 59.61,
+              "maxGapMs": 31.23,
+              "p95GapMs": 30.33,
+              "over25ms": 4,
+              "over50ms": 0
+            },
+            "after": {
+              "frames": 175,
+              "fps": 59.95,
+              "maxGapMs": 31.86,
+              "p95GapMs": 30.91,
+              "over25ms": 13,
+              "over50ms": 0
+            },
+            "inputMismatches": [],
+            "events": [
+              {
+                "event": "selected_delay_4",
+                "frame": "0",
+                "timeNs": "241133013328400"
+              }
+            ],
+            "framesChecked": 360
+          },
+          "guest": {
+            "selectedDelay": 4,
+            "before": {
+              "frames": 55,
+              "fps": 59.11,
+              "maxGapMs": 31.26,
+              "p95GapMs": 30.67,
+              "over25ms": 5,
+              "over50ms": 0
+            },
+            "trigger": {
+              "frames": 50,
+              "fps": 60.72,
+              "maxGapMs": 31.27,
+              "p95GapMs": 16.29,
+              "over25ms": 3,
+              "over50ms": 0
+            },
+            "after": {
+              "frames": 175,
+              "fps": 60.27,
+              "maxGapMs": 32.04,
+              "p95GapMs": 30.58,
+              "over25ms": 12,
+              "over50ms": 0
+            },
+            "inputMismatches": [],
+            "events": [
+              {
+                "event": "selected_delay_4",
+                "frame": "0",
+                "timeNs": "241133077040400"
+              }
+            ],
+            "framesChecked": 360
+          }
+        },
+        "probed_jitter": {
+          "host": {
+            "selectedDelay": 4,
+            "before": {
+              "frames": 55,
+              "fps": 60.41,
+              "maxGapMs": 31.42,
+              "p95GapMs": 22.73,
+              "over25ms": 2,
+              "over50ms": 0
+            },
+            "trigger": {
+              "frames": 50,
+              "fps": 59.14,
+              "maxGapMs": 31.5,
+              "p95GapMs": 23.75,
+              "over25ms": 3,
+              "over50ms": 0
+            },
+            "after": {
+              "frames": 175,
+              "fps": 59.97,
+              "maxGapMs": 31.46,
+              "p95GapMs": 25.88,
+              "over25ms": 11,
+              "over50ms": 0
+            },
+            "inputMismatches": [],
+            "events": [
+              {
+                "event": "selected_delay_4",
+                "frame": "0",
+                "timeNs": "241140662561200"
+              }
+            ],
+            "framesChecked": 360
+          },
+          "guest": {
+            "selectedDelay": 4,
+            "before": {
+              "frames": 55,
+              "fps": 60.46,
+              "maxGapMs": 31.56,
+              "p95GapMs": 31.13,
+              "over25ms": 5,
+              "over50ms": 0
+            },
+            "trigger": {
+              "frames": 50,
+              "fps": 60.09,
+              "maxGapMs": 31.19,
+              "p95GapMs": 24.11,
+              "over25ms": 3,
+              "over50ms": 0
+            },
+            "after": {
+              "frames": 175,
+              "fps": 59.97,
+              "maxGapMs": 32.11,
+              "p95GapMs": 30.73,
+              "over25ms": 17,
+              "over50ms": 0
+            },
+            "inputMismatches": [],
+            "events": [
+              {
+                "event": "selected_delay_4",
+                "frame": "0",
+                "timeNs": "241140672640300"
+              }
+            ],
+            "framesChecked": 360
+          }
+        },
+        "menu_only": {
+          "host": {
+            "selectedDelay": 2,
+            "before": {
+              "frames": 55,
+              "fps": 59.76,
+              "maxGapMs": 30.91,
+              "p95GapMs": 25.0,
+              "over25ms": 4,
+              "over50ms": 0
+            },
+            "trigger": {
+              "frames": 50,
+              "fps": 59.93,
+              "maxGapMs": 31.49,
+              "p95GapMs": 23.94,
+              "over25ms": 3,
+              "over50ms": 0
+            },
+            "after": {
+              "frames": 175,
+              "fps": 59.95,
+              "maxGapMs": 32.4,
+              "p95GapMs": 25.18,
+              "over25ms": 10,
+              "over50ms": 0
+            },
+            "inputMismatches": [],
+            "events": [
+              {
+                "event": "selected_delay_2",
+                "frame": "0",
+                "timeNs": "241148099304700"
+              },
+              {
+                "event": "menu_open",
+                "frame": "90",
+                "timeNs": "241149605770900"
+              },
+              {
+                "event": "menu_close",
+                "frame": "102",
+                "timeNs": "241149821093500"
+              },
+              {
+                "event": "menu_open",
+                "frame": "120",
+                "timeNs": "241150110655000"
+              },
+              {
+                "event": "menu_close",
+                "frame": "129",
+                "timeNs": "241150279573000"
+              },
+              {
+                "event": "menu_open",
+                "frame": "150",
+                "timeNs": "241150608853900"
+              },
+              {
+                "event": "menu_close",
+                "frame": "157",
+                "timeNs": "241150735596900"
+              }
+            ],
+            "framesChecked": 360
+          },
+          "guest": {
+            "selectedDelay": 2,
+            "before": {
+              "frames": 55,
+              "fps": 59.65,
+              "maxGapMs": 31.8,
+              "p95GapMs": 30.26,
+              "over25ms": 5,
+              "over50ms": 0
+            },
+            "trigger": {
+              "frames": 50,
+              "fps": 59.87,
+              "maxGapMs": 31.14,
+              "p95GapMs": 30.36,
+              "over25ms": 6,
+              "over50ms": 0
+            },
+            "after": {
+              "frames": 175,
+              "fps": 59.97,
+              "maxGapMs": 33.44,
+              "p95GapMs": 31.23,
+              "over25ms": 15,
+              "over50ms": 0
+            },
+            "inputMismatches": [],
+            "events": [
+              {
+                "event": "selected_delay_2",
+                "frame": "0",
+                "timeNs": "241148108385000"
+              }
+            ],
+            "framesChecked": 360
+          }
+        },
+        "pause_only": {
+          "host": {
+            "selectedDelay": 2,
+            "before": {
+              "frames": 55,
+              "fps": 59.93,
+              "maxGapMs": 22.47,
+              "p95GapMs": 21.59,
+              "over25ms": 0,
+              "over50ms": 0
+            },
+            "trigger": {
+              "frames": 50,
+              "fps": 49.91,
+              "maxGapMs": 188.18,
+              "p95GapMs": 19.68,
+              "over25ms": 2,
+              "over50ms": 1
+            },
+            "after": {
+              "frames": 175,
+              "fps": 60.02,
+              "maxGapMs": 32.11,
+              "p95GapMs": 21.74,
+              "over25ms": 6,
+              "over50ms": 0
+            },
+            "inputMismatches": [],
+            "events": [
+              {
+                "event": "selected_delay_2",
+                "frame": "0",
+                "timeNs": "241155532071300"
+              },
+              {
+                "event": "pause",
+                "frame": "90",
+                "timeNs": "241157035903400"
+              },
+              {
+                "event": "resume",
+                "frame": "90",
+                "timeNs": "241157192068400"
+              }
+            ],
+            "framesChecked": 360
+          },
+          "guest": {
+            "selectedDelay": 2,
+            "before": {
+              "frames": 55,
+              "fps": 59.88,
+              "maxGapMs": 31.76,
+              "p95GapMs": 30.18,
+              "over25ms": 4,
+              "over50ms": 0
+            },
+            "trigger": {
+              "frames": 50,
+              "fps": 51.55,
+              "maxGapMs": 149.12,
+              "p95GapMs": 22.01,
+              "over25ms": 2,
+              "over50ms": 1
+            },
+            "after": {
+              "frames": 175,
+              "fps": 60.03,
+              "maxGapMs": 31.53,
+              "p95GapMs": 21.75,
+              "over25ms": 6,
+              "over50ms": 0
+            },
+            "inputMismatches": [],
+            "events": [
+              {
+                "event": "selected_delay_2",
+                "frame": "0",
+                "timeNs": "241155541045300"
+              }
+            ],
+            "framesChecked": 360
+          }
+        },
+        "both_pause": {
+          "host": {
+            "selectedDelay": 2,
+            "before": {
+              "frames": 55,
+              "fps": 60.0,
+              "maxGapMs": 22.87,
+              "p95GapMs": 20.53,
+              "over25ms": 0,
+              "over50ms": 0
+            },
+            "trigger": {
+              "frames": 50,
+              "fps": 48.66,
+              "maxGapMs": 189.68,
+              "p95GapMs": 31.17,
+              "over25ms": 5,
+              "over50ms": 1
+            },
+            "after": {
+              "frames": 175,
+              "fps": 59.73,
+              "maxGapMs": 45.75,
+              "p95GapMs": 30.76,
+              "over25ms": 11,
+              "over50ms": 0
+            },
+            "inputMismatches": [],
+            "events": [
+              {
+                "event": "selected_delay_2",
+                "frame": "0",
+                "timeNs": "241163172218600"
+              },
+              {
+                "event": "pause",
+                "frame": "90",
+                "timeNs": "241164687251400"
+              },
+              {
+                "event": "resume",
+                "frame": "90",
+                "timeNs": "241164849065000"
+              }
+            ],
+            "framesChecked": 360
+          },
+          "guest": {
+            "selectedDelay": 2,
+            "before": {
+              "frames": 55,
+              "fps": 60.0,
+              "maxGapMs": 28.52,
+              "p95GapMs": 19.82,
+              "over25ms": 1,
+              "over50ms": 0
+            },
+            "trigger": {
+              "frames": 50,
+              "fps": 49.45,
+              "maxGapMs": 184.17,
+              "p95GapMs": 30.92,
+              "over25ms": 4,
+              "over50ms": 1
+            },
+            "after": {
+              "frames": 175,
+              "fps": 59.73,
+              "maxGapMs": 45.78,
+              "p95GapMs": 30.73,
+              "over25ms": 11,
+              "over50ms": 0
+            },
+            "inputMismatches": [],
+            "events": [
+              {
+                "event": "selected_delay_2",
+                "frame": "0",
+                "timeNs": "241163182213900"
+              },
+              {
+                "event": "pause",
+                "frame": "90",
+                "timeNs": "241164692675900"
+              },
+              {
+                "event": "resume",
+                "frame": "90",
+                "timeNs": "241164849428700"
+              }
+            ],
+            "framesChecked": 360
+          }
+        },
+        "audio_resume": {
+          "host": {
+            "selectedDelay": 2,
+            "before": {
+              "frames": 55,
+              "fps": 59.94,
+              "maxGapMs": 25.33,
+              "p95GapMs": 22.34,
+              "over25ms": 1,
+              "over50ms": 0
+            },
+            "trigger": {
+              "frames": 50,
+              "fps": 44.81,
+              "maxGapMs": 280.72,
+              "p95GapMs": 31.32,
+              "over25ms": 7,
+              "over50ms": 1
+            },
+            "after": {
+              "frames": 175,
+              "fps": 59.99,
+              "maxGapMs": 31.55,
+              "p95GapMs": 31.04,
+              "over25ms": 15,
+              "over50ms": 0
+            },
+            "inputMismatches": [],
+            "events": [
+              {
+                "event": "selected_delay_2",
+                "frame": "0",
+                "timeNs": "241170735524900"
+              },
+              {
+                "event": "pause",
+                "frame": "90",
+                "timeNs": "241172247385700"
+              },
+              {
+                "event": "resume",
+                "frame": "90",
+                "timeNs": "241172310055300"
+              },
+              {
+                "event": "audio_rebuild_start",
+                "frame": "90",
+                "timeNs": "241172310445300"
+              },
+              {
+                "event": "audio_rebuild_end",
+                "frame": "90",
+                "timeNs": "241172495477000"
+              }
+            ],
+            "framesChecked": 360
+          },
+          "guest": {
+            "selectedDelay": 2,
+            "before": {
+              "frames": 55,
+              "fps": 59.85,
+              "maxGapMs": 31.54,
+              "p95GapMs": 30.49,
+              "over25ms": 4,
+              "over50ms": 0
+            },
+            "trigger": {
+              "frames": 50,
+              "fps": 45.94,
+              "maxGapMs": 258.24,
+              "p95GapMs": 25.96,
+              "over25ms": 4,
+              "over50ms": 1
+            },
+            "after": {
+              "frames": 175,
+              "fps": 59.99,
+              "maxGapMs": 32.52,
+              "p95GapMs": 23.68,
+              "over25ms": 9,
+              "over50ms": 0
+            },
+            "inputMismatches": [],
+            "events": [
+              {
+                "event": "selected_delay_2",
+                "frame": "0",
+                "timeNs": "241170745314300"
+              }
+            ],
+            "framesChecked": 360
+          }
+        },
+        "radio_jitter": {
+          "host": {
+            "selectedDelay": 2,
+            "before": {
+              "frames": 55,
+              "fps": 60.4,
+              "maxGapMs": 43.88,
+              "p95GapMs": 18.75,
+              "over25ms": 3,
+              "over50ms": 0
+            },
+            "trigger": {
+              "frames": 50,
+              "fps": 60.2,
+              "maxGapMs": 37.0,
+              "p95GapMs": 25.75,
+              "over25ms": 4,
+              "over50ms": 0
+            },
+            "after": {
+              "frames": 175,
+              "fps": 60.02,
+              "maxGapMs": 48.18,
+              "p95GapMs": 30.35,
+              "over25ms": 12,
+              "over50ms": 0
+            },
+            "inputMismatches": [],
+            "events": [
+              {
+                "event": "selected_delay_2",
+                "frame": "0",
+                "timeNs": "241178440808000"
+              }
+            ],
+            "framesChecked": 360
+          },
+          "guest": {
+            "selectedDelay": 2,
+            "before": {
+              "frames": 55,
+              "fps": 60.33,
+              "maxGapMs": 44.57,
+              "p95GapMs": 18.7,
+              "over25ms": 3,
+              "over50ms": 0
+            },
+            "trigger": {
+              "frames": 50,
+              "fps": 60.22,
+              "maxGapMs": 45.04,
+              "p95GapMs": 25.82,
+              "over25ms": 4,
+              "over50ms": 0
+            },
+            "after": {
+              "frames": 175,
+              "fps": 60.0,
+              "maxGapMs": 63.15,
+              "p95GapMs": 26.91,
+              "over25ms": 10,
+              "over50ms": 3
+            },
+            "inputMismatches": [],
+            "events": [
+              {
+                "event": "selected_delay_2",
+                "frame": "0",
+                "timeNs": "241178451954700"
+              }
+            ],
+            "framesChecked": 360
+          }
+        },
+        "latency_change": {
+          "host": {
+            "selectedDelay": 2,
+            "before": {
+              "frames": 55,
+              "fps": 60.35,
+              "maxGapMs": 31.45,
+              "p95GapMs": 24.86,
+              "over25ms": 3,
+              "over50ms": 0
+            },
+            "trigger": {
+              "frames": 50,
+              "fps": 46.2,
+              "maxGapMs": 61.58,
+              "p95GapMs": 44.85,
+              "over25ms": 19,
+              "over50ms": 1
+            },
+            "after": {
+              "frames": 175,
+              "fps": 45.82,
+              "maxGapMs": 76.96,
+              "p95GapMs": 48.57,
+              "over25ms": 51,
+              "over50ms": 6
+            },
+            "inputMismatches": [],
+            "events": [
+              {
+                "event": "selected_delay_2",
+                "frame": "0",
+                "timeNs": "241185840922900"
+              }
+            ],
+            "framesChecked": 360
+          },
+          "guest": {
+            "selectedDelay": 2,
+            "before": {
+              "frames": 55,
+              "fps": 60.29,
+              "maxGapMs": 31.74,
+              "p95GapMs": 30.65,
+              "over25ms": 4,
+              "over50ms": 0
+            },
+            "trigger": {
+              "frames": 50,
+              "fps": 45.53,
+              "maxGapMs": 61.68,
+              "p95GapMs": 46.18,
+              "over25ms": 18,
+              "over50ms": 1
+            },
+            "after": {
+              "frames": 175,
+              "fps": 45.8,
+              "maxGapMs": 77.45,
+              "p95GapMs": 49.0,
+              "over25ms": 52,
+              "over50ms": 8
+            },
+            "inputMismatches": [],
+            "events": [
+              {
+                "event": "selected_delay_2",
+                "frame": "0",
+                "timeNs": "241185848624600"
+              }
+            ],
+            "framesChecked": 360
+          }
+        },
+        "core_slow": {
+          "host": {
+            "selectedDelay": 2,
+            "before": {
+              "frames": 55,
+              "fps": 59.49,
+              "maxGapMs": 32.15,
+              "p95GapMs": 30.27,
+              "over25ms": 5,
+              "over50ms": 0
+            },
+            "trigger": {
+              "frames": 50,
+              "fps": 45.98,
+              "maxGapMs": 36.89,
+              "p95GapMs": 22.13,
+              "over25ms": 1,
+              "over50ms": 0
+            },
+            "after": {
+              "frames": 175,
+              "fps": 45.28,
+              "maxGapMs": 22.15,
+              "p95GapMs": 22.1,
+              "over25ms": 0,
+              "over50ms": 0
+            },
+            "inputMismatches": [],
+            "events": [
+              {
+                "event": "selected_delay_2",
+                "frame": "0",
+                "timeNs": "241194653142300"
+              }
+            ],
+            "framesChecked": 360
+          },
+          "guest": {
+            "selectedDelay": 2,
+            "before": {
+              "frames": 55,
+              "fps": 59.47,
+              "maxGapMs": 32.3,
+              "p95GapMs": 29.68,
+              "over25ms": 5,
+              "over50ms": 0
+            },
+            "trigger": {
+              "frames": 50,
+              "fps": 48.61,
+              "maxGapMs": 32.11,
+              "p95GapMs": 31.29,
+              "over25ms": 16,
+              "over50ms": 0
+            },
+            "after": {
+              "frames": 175,
+              "fps": 45.44,
+              "maxGapMs": 32.16,
+              "p95GapMs": 31.87,
+              "over25ms": 73,
+              "over50ms": 0
+            },
+            "inputMismatches": [],
+            "events": [
+              {
+                "event": "selected_delay_2",
+                "frame": "0",
+                "timeNs": "241194660291300"
+              }
+            ],
+            "framesChecked": 360
+          }
+        },
+        "home_rematch": {
+          "host": {
+            "selectedDelay": 2,
+            "before": {
+              "frames": 55,
+              "fps": 60.39,
+              "maxGapMs": 31.54,
+              "p95GapMs": 19.35,
+              "over25ms": 3,
+              "over50ms": 0
+            },
+            "trigger": {
+              "frames": 50,
+              "fps": 59.24,
+              "maxGapMs": 31.54,
+              "p95GapMs": 26.89,
+              "over25ms": 4,
+              "over50ms": 0
+            },
+            "after": {
+              "frames": 175,
+              "fps": 60.08,
+              "maxGapMs": 42.39,
+              "p95GapMs": 21.81,
+              "over25ms": 6,
+              "over50ms": 0
+            },
+            "inputMismatches": [],
+            "events": [
+              {
+                "event": "selected_delay_2",
+                "frame": "0",
+                "timeNs": "241388731019800"
+              }
+            ],
+            "framesChecked": 360
+          },
+          "guest": {
+            "selectedDelay": 2,
+            "before": {
+              "frames": 55,
+              "fps": 59.4,
+              "maxGapMs": 31.79,
+              "p95GapMs": 25.92,
+              "over25ms": 4,
+              "over50ms": 0
+            },
+            "trigger": {
+              "frames": 50,
+              "fps": 60.33,
+              "maxGapMs": 31.51,
+              "p95GapMs": 17.79,
+              "over25ms": 3,
+              "over50ms": 0
+            },
+            "after": {
+              "frames": 175,
+              "fps": 60.05,
+              "maxGapMs": 42.13,
+              "p95GapMs": 21.9,
+              "over25ms": 8,
+              "over50ms": 0
+            },
+            "inputMismatches": [],
+            "events": [
+              {
+                "event": "selected_delay_2",
+                "frame": "0",
+                "timeNs": "241388741763600"
+              }
+            ],
+            "framesChecked": 360
+          }
+        }
+      }
+    }
+  },
+  "rawRuns": {
+    "v028": "tooling\\pacing-v028\\run-20261124-134918-delaycurrent",
+    "v027": "tooling\\pacing-v028\\run-20261124-135142-delaybaseline",
+    "v028_home": "tooling\\pacing-v028\\run-20261124-135346-delaycurrent",
+    "v027_home": "tooling\\bluetooth-simulation\\run-20261124-135503-v027"
+  },
+  "limitations": [
+    "No real Bluetooth radio, Android GPU, audio driver or native game core measured.",
+    "One measured run per condition/version. Windows scheduling affects millisecond tails.",
+    "Delay is fixed for each round. A connection that becomes persistently slower after preflight still stalls.",
+    "Slow core processing is not fixed by network buffering.",
+    "Resume readiness adds a handshake and can lengthen the single resume gap. No claim that audio reconstruction is faster."
+  ]
+}

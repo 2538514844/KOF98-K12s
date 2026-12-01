@@ -32,6 +32,8 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('apk',type=Path)
     parser.add_argument('--baseline',type=Path)
+    parser.add_argument('--allow-kof97',action='store_true',help='Permit only the added KOF97 TSV and application-label resource changes; keep all prior game assets identical.')
+    parser.add_argument('--allow-kof97plus',action='store_true',help='Permit only both 97 text tables and label changes against the original 98 APK.')
     parser.add_argument('--output',type=Path)
     args=parser.parse_args()
     signer=certificate(args.apk)
@@ -54,15 +56,20 @@ def main():
         if args.baseline:
             assert certificate(args.baseline)==signer,'Signer changed'
             with zipfile.ZipFile(args.baseline) as old:
-                assert set(old.namelist())==set(apk.namelist())
+                added=set(apk.namelist())-set(old.namelist())
+                removed=set(old.namelist())-set(apk.namelist())
+                assert not removed,removed
+                allowed={'assets/guide97/commands-zh.tsv','assets/guide97pls/commands-zh.tsv'} if args.allow_kof97plus else ({'assets/guide97/commands-zh.tsv'} if args.allow_kof97 else set())
+                assert added==allowed,added
                 for name in old.namelist():
                     if name in ('classes.dex','AndroidManifest.xml') or name.startswith('META-INF/'):continue
                     if code>=16 and name=='lib/arm64-v8a/libk98front.so':continue
+                    if (args.allow_kof97 or args.allow_kof97plus) and name=='resources.arsc':continue
                     assert old.read(name)==apk.read(name),'Unexpected payload change: '+name
                     count+=1
                 assert old.read('classes.dex')!=apk.read('classes.dex')
     report={'version':version,'apkBytes':args.apk.stat().st_size,'apkSha256':sha(args.apk),'certificateSha256':signer,'signatures':['v2','v3'],'zipAlignment':'16KiB','architecture':'arm64-v8a','permissions':perms,'unchangedPayloadEntriesCompared':count,'coreSha256':CORE_SHA,'deviceTested':False}
-    if args.baseline:report.update(baselineSha256=sha(args.baseline),sameSigner=True)
+    if args.baseline:report.update(baselineSha256=sha(args.baseline),sameSigner=True,kof97OnlyAssetAdded=args.allow_kof97,kof97PlusTextTablesOnly=args.allow_kof97plus)
     if args.output:
         args.output.parent.mkdir(parents=True,exist_ok=True)
         args.output.write_text(json.dumps(report,indent=2),encoding='utf-8')

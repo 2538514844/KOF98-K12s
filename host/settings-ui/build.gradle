@@ -24,7 +24,9 @@ test {
     systemProperty 'maven.repo.local',file('../../tooling/ui-maven').absolutePath
     systemProperty 'k98.apk',file('../../release/KOF98-K12s.apk').absolutePath
     systemProperty 'k98.evidence',file(System.getenv('K98_TEST_EVIDENCE') ?: '../../evidence/v0.10-preview').absolutePath
-    doFirst { file(systemProperties['k98.evidence']).mkdirs() }
+    def testTemp = file(System.getenv('K98_TEST_TMPDIR') ?: '../../tooling/ui-temp')
+    systemProperty 'java.io.tmpdir',testTemp.absolutePath
+    doFirst { file(systemProperties['k98.evidence']).mkdirs(); testTemp.mkdirs() }
     testLogging { events 'passed','failed','skipped'; exceptionFormat='full' }
 }
 
